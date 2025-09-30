@@ -1,0 +1,187 @@
+/* Reset default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styles with light theme as default */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #a84c58, #e3777c);
+    font-family: 'Orbitron', sans-serif; /* Futuristic font */
+    transition: background 0.5s;
+}
+
+/* Dark theme */
+body.dark {
+    background: linear-gradient(135deg, #b31515, #aa323c);
+}
+
+/* Stopwatch container */
+.stopwatch-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px); /* Glassmorphism effect */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 90%;
+}
+
+/* Dark theme for container */
+body.dark .stopwatch-container {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Display wrapper (circular frame) */
+.display-wrapper {
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, #fff, #ddd);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+body.dark .display-wrapper {
+    background: radial-gradient(circle, #333, #222);
+}
+
+/* Glowing effect for display */
+.display-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #0ff, 0 0 40px #0ff;
+    opacity: 0.3;
+    animation: pulse 2s infinite;
+}
+
+/* Time display */
+#display {
+    font-size: 2rem;
+    color: #0ff; /* Cyan for futuristic look */
+    text-shadow: 0 0 10px #0ff;
+    background: transparent;
+    text-align: center;
+    z-index: 1;
+}
+
+/* Controls */
+.controls {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+    justify-items: center;
+}
+
+/* Buttons */
+button {
+    padding: 12px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 50%; /* Circular buttons */
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: linear-gradient(145deg, #ffffff, #e6e6e6);
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2), -5px -5px 10px rgba(255, 255, 255, 0.7);
+}
+
+/* Dark theme for buttons */
+body.dark button {
+    background: linear-gradient(145deg, #444, #333);
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.4), -5px -5px 10px rgba(255, 255, 255, 0.1);
+}
+
+/* Button colors */
+#start { color: #28a745; }
+#stop { color: #dc3545; }
+#reset { color: #ffc107; }
+#lap { color: #007bff; }
+#theme-toggle {
+    color: #fff;
+    background: linear-gradient(145deg, #6c757d, #5a6268);
+}
+
+/* Hover effects */
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+/* Laps */
+#laps {
+    max-height: 120px;
+    overflow-y: auto;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 0 5px #0ff;
+}
+
+.lap {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Animation for glowing effect */
+@keyframes pulse {
+    0% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+    100% { opacity: 0.3; }
+}
+
+/* Responsive design */
+@media (max-width: 400px) {
+    .stopwatch-container { padding: 20px; }
+    .display-wrapper { width: 180px; height: 180px; }
+    #display { font-size: 1.5rem; }
+    button { width: 50px; height: 50px; font-size: 0.8rem; }
+    .controls { grid-template-columns: repeat(2, 1fr); }
+}
+/* ...existing code... */
+.stopwatch-container {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+@media (max-width: 500px) {
+    .stopwatch-container {
+        max-width: 95vw;
+        padding: 0.5rem;
+    }
+    .controls button {
+        flex: 1 1 45%;
+        min-width: 100px;
+    }
+    #display {
+        font-size: 1.5rem;
+    }
+}
+/* ...existing code... */
